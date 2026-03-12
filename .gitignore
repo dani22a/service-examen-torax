@@ -1,3 +1,4 @@
 .model/*
 venv/
 model/vvg16.h5
+model/model_ResNet50_acc_max.pt
