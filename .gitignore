@@ -1,2 +1,3 @@
-.model/
+.model/*
 venv/
+model/vvg16.h5
