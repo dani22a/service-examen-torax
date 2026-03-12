@@ -1,3 +1,8 @@
+"""
+Clasificador de cáncer de pecho en CT-Scan.
+- VGG16: modelo Keras en formato .h5
+- ResNet50: modelo PyTorch en formato .pt (state_dict)
+"""
 import io
 import logging
 from typing import Optional
