@@ -61,9 +61,24 @@ class ChestCancerClassifier:
     def _load_vgg16(self) -> None:
         try:
             if MODEL_PATH_VGG16.exists():
-                from keras.models import load_model
+                import tensorflow as tf
+                from tensorflow.keras.layers import Flatten
 
-                self._vgg16_model = load_model(MODEL_PATH_VGG16)
+                # Flatten que acepta lista (bug Keras 3 con Sequential+base_model)
+                class FlattenListCompat(Flatten):
+                    def call(self, inputs):
+                        x = inputs[0] if isinstance(inputs, (list, tuple)) else inputs
+                        return super().call(x)
+
+                    def compute_output_spec(self, inputs):
+                        x = inputs[0] if isinstance(inputs, (list, tuple)) else inputs
+                        return super().compute_output_spec(x)
+
+                self._vgg16_model = tf.keras.models.load_model(
+                    str(MODEL_PATH_VGG16),
+                    custom_objects={"Flatten": FlattenListCompat},
+                    compile=False,
+                )
                 logger.info("Modelo VGG16 cargado correctamente")
             else:
                 logger.warning(f"Modelo VGG16 no encontrado en {MODEL_PATH_VGG16}")
