@@ -17,3 +17,37 @@ CLASS_NAMES = [
 ]
 
 IMG_SIZE = 224
+
+# Métricas de los modelos entrenados usadas en la documentación/vista informativa.
+# No se recalculan en tiempo real, son valores obtenidos en la fase de evaluación.
+MODELS_METRICS = {
+    "vgg16": {
+        "nombre": "VGG16",
+        "archivo_esperado": str(MODEL_PATH_VGG16.name),
+        "framework": "keras",
+        "metrics": {
+            "accuracy": 0.7762,
+            "precision": 0.6038,
+            "recall": 0.3048,
+            "auc": 0.7508,
+            "f1_score": 0.4067,
+        },
+    },
+    "resnet": {
+        "nombre": "ResNet50",
+        "archivo_esperado": str(MODEL_PATH_RESNET.name),
+        "framework": "pytorch",
+        "metrics": {
+            "accuracy": 0.597222,
+            "precision": 0.725926,
+            "recall": 0.631494,
+            "f1_score": 0.760523,
+        },
+    },
+}
+
+MODELS_OBJECTIVE_TEXT = (
+    "Desarrollar un sistema de clasificación de imágenes médicas mediante "
+    "Deep Learning para categorizar automáticamente tomografías de tórax "
+    "en 4 clases (3 tipos de cáncer y 1 estado normal)."
+)

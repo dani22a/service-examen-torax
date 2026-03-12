@@ -1,5 +1,6 @@
 from fastapi import APIRouter, File, HTTPException, UploadFile
 
+from src.constants.general import MODELS_METRICS, MODELS_OBJECTIVE_TEXT
 from src.helpers.response import success_response
 from src.models.classifier import classifier
 
@@ -77,6 +78,44 @@ async def get_available_models():
     return success_response(
         {"modelos": classifier.modelos_disponibles},
         "Modelos disponibles",
+        status_code=200,
+    )
+
+
+@router.get("/trained-models", status_code=200)
+async def get_trained_models_view():
+    """
+    Vista informativa de los modelos entrenados.
+
+    Retorna el objetivo del sistema y las métricas de los modelos VGG16 y ResNet50.
+    Esta información es estática (proveniente de la fase de evaluación) y pensada
+    para que el frontend pueda mostrar una tabla como la del informe.
+    """
+    # Filtramos por los modelos que realmente están cargados, pero dejamos las
+    # métricas listas para que sólo se necesite colocar los archivos de modelo (.h5 / .pt).
+    modelos_disponibles = classifier.modelos_disponibles
+
+    modelos_info = []
+    for key, info in MODELS_METRICS.items():
+        modelos_info.append(
+            {
+                "id": key,
+                "nombre": info.get("nombre"),
+                "framework": info.get("framework"),
+                "archivo_esperado": info.get("archivo_esperado"),
+                "esta_cargado": key in modelos_disponibles,
+                "metrics": info.get("metrics", {}),
+            }
+        )
+
+    payload = {
+        "objetivo": MODELS_OBJECTIVE_TEXT,
+        "modelos": modelos_info,
+    }
+
+    return success_response(
+        payload,
+        "Información de modelos entrenados",
         status_code=200,
     )
 
